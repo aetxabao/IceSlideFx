@@ -23,6 +23,10 @@ public class App extends Application {
     private int[][] matrizNivel;
     private IceSlide iceSlide;
 
+    public static void main(String[] args) {
+        launch(args);
+    }
+
     @Override
     public void start(Stage primaryStage) {
 
@@ -39,20 +43,20 @@ public class App extends Application {
         scene.setOnKeyPressed(event -> {
             switch(event.getCode()) {
                 case UP, W    -> {
-                    // TODO 11: desplazar el jugador hacia ARRIBA
-
+                    // TODO 11: desplazar el jugador hacia ARRIBA DONE
+                    iceSlide.moverJugador(-1, 0);
                 }
                 case DOWN, S  -> {
-                    // TODO 12: desplazar el jugador hacia ABAJO
-
+                    // TODO 12: desplazar el jugador hacia ABAJO DONE
+                    iceSlide.moverJugador(1, 0);
                 }
                 case LEFT, A  -> {
-                    // TODO 13: desplazar el jugador hacia la IZQUIERDA
-
+                    // TODO 13: desplazar el jugador hacia la IZQUIERDA DONE
+                    iceSlide.moverJugador(0, -1);
                 }
                 case RIGHT, D -> {
-                    // TODO 14: desplazar el jugador hacia la DERECHA
-
+                    // TODO 14: desplazar el jugador hacia la DERECHA DONE
+                    iceSlide.moverJugador(0, 1);
                 }
                 default -> {}
             }
@@ -92,9 +96,12 @@ public class App extends Application {
     }
 
     private int[][] cargarNivel(int numero) {
-        // TODO 15: Devolver el nivel correspondiente al numero indicado, sino existe devolver null
+        // TODO 15: Devolver el nivel correspondiente al numero indicado, sino existe devolver null DONE
         //  Recorrer el enum Nivel para ello
-        return null;
+        if (numero < 1 || numero > Nivel.values().length) {
+            return null;
+        }
+        return Nivel.values()[numero - 1].getEscenario();
     }
 
     public void pintarMatriz() {
@@ -144,7 +151,4 @@ public class App extends Application {
         }
     }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
 }
