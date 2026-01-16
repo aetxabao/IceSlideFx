@@ -11,6 +11,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class App extends Application {
@@ -134,7 +135,7 @@ public class App extends Application {
         StackPane overlay = new StackPane();
         overlay.setStyle("-fx-background-color: rgba(0,0,0,0.5);");
         overlay.setPrefSize(root.getWidth(), root.getHeight());
-        javafx.scene.text.Text texto = new javafx.scene.text.Text("¡Has ganado!");
+        Text texto = new Text("¡Has ganado!");
         texto.setFill(Color.WHITE);
         texto.setStyle("-fx-font-size: 40px; -fx-font-weight: bold;");
         texto.setStrokeWidth(2);
